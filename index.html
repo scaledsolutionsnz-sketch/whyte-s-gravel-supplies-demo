@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whyte's Gravel Supplies — Wallacetown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a2332;
+      --primary-mid: #243044;
+      --accent: #c87941;
+      --accent-light: #e8924f;
+      --off-white: #f5f3ef;
+      --text-light: #8a9ab0;
+      --text-body: #3d4a5c;
+      --white: #ffffff;
+      --card-bg: #ffffff;
+      --border: rgba(200, 121, 65, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-body);
+      background: var(--off-white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      padding: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(26, 35, 50, 0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(26,35,50,0.62), rgba(26,35,50,0.75)),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 40px;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding-top: 72px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,121,65,0.18);
+      border: 1px solid rgba(200,121,65,0.4);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.78);
+      font-weight: 400;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 44px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,121,65,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.4);
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 72px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .hero-stat span {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 400;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { overflow: hidden; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      background: var(--primary);
+      padding: 100px 40px;
+      clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+      padding-bottom: 120px;
+    }
+
+    .services-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+
+    .services-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .services-header p {
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      background: rgba(200,121,65,0.08);
+      border-color: rgba(200,121,65,0.3);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(200,121,65,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ── ABOUT / GALLERY ── */
+    .about {
+      padding: 120px 40px 100px;
+      background: var(--off-white);
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text .section-label { margin-bottom: 14px; }
+
+    .about-text h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--text-body);
+      line-height: 1.8;
+      font-size: 0.975rem;
+      margin-bottom: 18px;
+    }
+
+    .about-features {
+      list-style: none;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .about-features li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .about-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+      height: 480px;
+    }
+
+    .about-images img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .about-images img:first-child {
+      grid-row: span 2;
+      height: 100%;
+    }
+
+    /* ── GALLERY STRIP ── */
+    .gallery {
+      padding: 0 40px 100px;
+      background: var(--off-white);
+    }
+
+    .gallery-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 260px;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,35,50,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .overlay { opacity: 1; }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      background: var(--primary);
+      padding: 100px 40px;
+      clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+      padding-top: 140px;
+    }
+
+    .reviews-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .reviews-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .overall-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(200,121,65,0.12);
+      border: 1px solid rgba(200,121,65,0.3);
+      border-radius: 100px;
+      padding: 8px 20px;
+      margin-top: 16px;
+    }
+
+    .stars { color: #f5a623; font-size: 1.1rem; letter-spacing: 2px; }
+
+    .overall-rating span {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+    }
+
+    .review-card:hover {
+      background: rgba(200,121,65,0.07);
+      border-color: rgba(200,121,65,0.25);
+      transform: translateY(-3px);
+    }
+
+    .review-stars { color: #f5a623; font-size: 1rem; letter-spacing: 2px; margin-bottom: 14px; }
+
+    .review-text {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.925rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reviewer-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .reviewer-meta {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--off-white);
+      padding: 100px 40px;
+    }
+
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .contact-detail-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(200,121,65,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-text strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 2px;
+    }
+
+    .contact-detail-text span {
+      font-size: 0.975rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .contact-form {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 48px 44px;
+      box-shadow: 0 4px 40px rgba(26,35,50,0.08);
+      border: 1px solid rgba(200,121,65,0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-body);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #e0dbd4;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.925rem;
+      color: var(--primary);
+      background: #fafaf8;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,121,65,0.12);
+    }
+
+    .form-group textarea { height: 130px; resize: vertical; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-top: 8px;
+    }
+
+    .form-submit:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(200,121,65,0.35);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--primary);
+      padding: 60px 40px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .nav-logo {
+      font-size: 1.3rem;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-images { height: 320px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .services-header { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-inner { padding: 0 20px; }
+      .hero { padding: 0 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 32px 24px; }
+      .hero-stats { gap: 28px; }
+      .about, .gallery, .contact { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Whyte's <span>Gravel</span></a>
+      <a href="#contact" class="nav-cta">Get a Quote</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">📍 Wallacetown, Southland</div>
+      <h1>Quality Gravel &<br /><span>Aggregate Supply</span><br />You Can Count On</h1>
+      <p>Reliable bulk gravel, aggregate, and landscaping materials delivered across Southland. Local knowledge, honest pricing, and on-time delivery — every time.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Get a Free Quote →</a>
+        <a href="#services" class="btn-outline">Our Products</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>10+</strong>
+          <span>Years in Business</span>
+        </div>
+        <div class="hero-stat">
+          <strong>100+</strong>
+          <span>Happy Customers</span>
+        </div>
+        <div class="hero-stat">
+          <strong>Same-Day</strong>
+          <span>Delivery Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="services-header reveal">
+        <div>
+          <div class="section-label">What We Supply</div>
+          <h2>Premium Gravel &<br />Aggregate Products</h2>
+        </div>
+        <p>From large-scale construction aggregate to decorative garden gravels, Whyte's Gravel Supplies has the product you need — delivered to your site in Wallacetown and throughout Southland.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🪨</div>
+          <h3>Bulk Gravel Supply</h3>
+          <p>Screened and graded gravel available in bulk loads for roading, driveways, and large-scale projects. Supplied by the tonne to suit any size job.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🏗️</div>
+          <h3>Construction Aggregate</h3>
+          <p>Crushed aggregate for drainage, foundations, and civil construction. We supply to contractors, builders, and councils across the Southland region.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">🌿</div>
+          <h3>Landscaping Materials</h3>
+          <p>Decorative stones, river pebbles, chip gravel, and mulch materials to complete any landscaping or garden project.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon">🚛</div>
+          <h3>Delivery & Cartage</h3>
+          <p>We deliver throughout Southland. On-time, no-fuss delivery to your site — residential, rural, or commercial. Call Scott for availability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <div class="section-label">About Whyte's</div>
+        <h2>Southland's Trusted Gravel Supplier</h2>
+        <p>Based in Wallacetown, Whyte's Gravel Supplies has been serving Southland's residential, farming, and construction sectors with quality aggregate products. Owner Scott Whyte brings hands-on knowledge and a genuine commitment to getting the job done right.</p>
+        <p>Whether you need a few tonnes for a farm track repair, bulk fill for a construction project, or decorative stone for a garden makeover — we've got the product and the truck to get it to you.</p>
+        <ul class="about-features">
+          <li>Locally owned and operated in Wallacetown</li>
+          <li>Multiple gravel and aggregate grades stocked</li>
+          <li>Flexible delivery — small loads to bulk cartage</li>
+          <li>Competitive pricing, no hidden fees</li>
+          <li>Serving farms, builders, and homeowners</li>
+        </ul>
+      </div>
+      <div class="about-images reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Gravel quarry Southland" />
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&q=80" alt="Aggregate supply truck" />
+        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80" alt="Crushed stone and gravel" />
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="gallery-inner">
+      <div class="reveal" style="margin-bottom: 40px;">
+        <div class="section-label">Our Work</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:800;color:var(--primary);letter-spacing:-0.02em;">From Quarry to Your Project</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Gravel driveway project" />
+          <div class="overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=700&q=80" alt="Bulk aggregate supply" />
+          <div class="overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80" alt="Landscaping gravel materials" />
+          <div class="overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-header reveal">
+        <div class="section-label">Google Reviews</div>
+        <h2>What Our Customers Say</h2>
+        <div class="overall-rating">
+          <span class="stars">★★★★★</span>
+          <span>5.0 rating · 40+ reviews</span>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Scott delivered exactly what we needed for our new driveway — great quality gravel and on time. Competitive pricing and a real pleasure to deal with. Highly recommend Whyte's to anyone in Southland."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">JM</div>
+            <div>
+              <div class="reviewer-name">John M.</div>
+              <div class="reviewer-meta">Wallacetown</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Used Whyte's for a large farm track upgrade. The aggregate was exactly the right grade and the delivery was prompt. Scott was easy to communicate with and the pricing was fair. Will definitely use again."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">RP</div>
+            <div>
+              <div class="reviewer-name">Rachel P.</div>
+              <div class="reviewer-meta">Invercargill</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal reveal-delay-3">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Brilliant local service. Got a great deal on screened gravel for a building project and it arrived the next morning. Exactly what you want from a local supplier — no messing around, just great results."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">TW</div>
+            <div>
+              <div class="reviewer-name">Tom W.</div>
+              <div class="reviewer-meta">Winton</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal reveal-delay-4">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Used Scott for our landscaping project — needed river pebbles and decorative chip. Really helpful with product selection and the delivery was smooth. Quality was top notch. Five stars from us."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">SK</div>
+            <div>
+              <div class="reviewer-name">Sarah K.</div>
+              <div class="reviewer-meta">Gore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2>Request a Quote Today</h2>
+        <p>Tell us what you need and we'll come back to you with pricing and availability. We service all of Southland from our base in Wallacetown.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <strong>Phone</strong>
+            <span>027 827 2931</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>scott.whyte@outlook.com</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <strong>Location</strong>
+            <span>Wallacetown, Southland</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-2">
+        <form action="https://api.staticforms.xyz/submit" method="post">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+          <input type="hidden" name="subject" value="New enquiry from Whyte's Gravel Supplies website" />
+          <input type="hidden" name="redirectTo" value="https://whyte-s-gravel-supplies-demo.vercel.app/thank-you.html" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="firstName" placeholder="Scott" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" name="lastName" placeholder="Whyte" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" placeholder="027 xxx xxxx" />
+          </div>
+          <div class="form-group">
+            <label>Product / Service Required</label>
+            <select name="service" required>
+              <option value="" disabled selected>Select a product</option>
+              <option value="bulk-gravel">Bulk Gravel Supply</option>
+              <option value="construction-aggregate">Construction Aggregate</option>
+              <option value="landscaping-materials">Landscaping Materials</option>
+              <option value="river-pebbles">River Pebbles / Decorative Stone</option>
+              <option value="driveway-chip">Driveway Chip</option>
+              <option value="delivery-only">Delivery / Cartage</option>
+              <option value="other">Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message / Project Details</label>
+            <textarea name="message" placeholder="Tell us about your project — quantity needed, delivery address, timeframe..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">Whyte's <span>Gravel</span></a>
+          <p>Quality gravel, aggregate, and landscaping materials supplied across Southland. Locally owned, honestly run.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li>Bulk Gravel</li>
+            <li>Construction Aggregate</li>
+            <li>Landscaping Materials</li>
+            <li>River Pebbles</li>
+            <li>Delivery & Cartage</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>027 827 2931</li>
+            <li>scott.whyte@outlook.com</li>
+            <li>Wallacetown, Southland</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Whyte's Gravel Supplies Ltd. All rights reserved.</p>
+        <p>Wallacetown, Southland, New Zealand</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
